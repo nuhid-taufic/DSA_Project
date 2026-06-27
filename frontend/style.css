@@ -1,0 +1,274 @@
+:root {
+    /* Solid color palette, avoiding gradients */
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #cbd5e1;
+    --primary-color: #0f172a;
+    --primary-hover: #334155;
+    
+    /* Matrix Colors */
+    --match-bg: #dcfce7;
+    --match-text: #166534;
+    --mismatch-bg: #fee2e2;
+    --mismatch-text: #991b1b;
+    --gap-bg: #f1f5f9;
+    --gap-text: #475569;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 32px;
+}
+
+header h1 {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Structural Components */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+textarea, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: 'Inter', monospace;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+textarea:focus, input:focus {
+    border-color: var(--primary-color);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.secondary-btn {
+    background-color: #e2e8f0;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+    background-color: #cbd5e1;
+}
+
+.primary-btn:disabled, .secondary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loading {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.error {
+    margin-top: 15px;
+    color: var(--mismatch-text);
+    background-color: var(--mismatch-bg);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.result-section h2 {
+    font-size: 20px;
+    margin: 0 0 4px 0;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 24px 0;
+}
+
+/* Needleman-Wunsch Matrix */
+.alignment-card {
+    border: 1px solid var(--border-color);
+    background: #f8fafc;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: none;
+}
+
+.alignment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.alignment-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.score-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.matrix-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.path-arrow {
+    color: #94a3b8;
+    margin: 0 8px;
+}
+
+.matrix-row {
+    display: flex;
+    gap: 2px;
+}
+
+.dna-sequence-blocks {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.dna-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-radius: 4px;
+}
+
+.dna-block.mutated {
+    background-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.matrix-cell {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.match {
+    background-color: var(--match-bg);
+    color: var(--match-text);
+}
+
+.mismatch {
+    background-color: var(--mismatch-bg);
+    color: var(--mismatch-text);
+}
+
+.gap {
+    background-color: var(--gap-bg);
+    color: var(--gap-text);
+}
+
+/* Tags & Lists */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.tag {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
